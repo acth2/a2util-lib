@@ -1,30 +1,31 @@
 import fr.acth2.a2util.A2Utils;
+import fr.acth2.a2util.types.A2Window;
 import fr.acth2.a2util.types.Window;
+import fr.acth2.a2util.types.WindowType;
 
 import javax.swing.*;
 import java.awt.*;
 
-public class PanelTests {
-    public static void main(String[] args) {
-        A2Utils.setup("panel-test", args, true, true);
-        SwingUtilities.invokeLater(PanelTests::buildUi);
-    }
+@Window(name = "Panel Test", type = WindowType.NORMAL)
+public class PanelTests extends A2Window {
 
-    private static void buildUi() {
+    public PanelTests() {
         Dimension screen = Toolkit.getDefaultToolkit().getScreenSize();
 
-        Window frame = new Window("Panel Test");
-        frame.setResizable(false);
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setSize(screen);
-        frame.setLocation(0, 0);
-        frame.setLayout(new BorderLayout());
+        setResizable(false);
+        setSize(screen);
+        setLocation(0, 0);
+        setLayout(new BorderLayout());
 
         JPanel panel = new JPanel(new BorderLayout());
         panel.setPreferredSize(new Dimension(screen.width / 3, screen.height));
         panel.add(new JLabel("Test panel", SwingConstants.CENTER), BorderLayout.CENTER);
 
-        frame.add(panel, BorderLayout.WEST);
-        frame.setVisible(true);
+        add(panel, BorderLayout.WEST);
+    }
+
+    public static void main(String[] args) {
+        A2Utils.setup("panel-test", args, true, true);
+        SwingUtilities.invokeLater(() -> new PanelTests().showWindow());
     }
 }

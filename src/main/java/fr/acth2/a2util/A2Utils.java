@@ -17,11 +17,13 @@ import java.awt.*;
 import java.io.ByteArrayOutputStream;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.concurrent.atomic.AtomicBoolean;
 
 public class A2Utils {
 
     private static Arguments programArguments;
     private static MemoryManager memoryManager;
+    private static AtomicBoolean hasSetup = new AtomicBoolean(false);
 
     public static void setup(
             String name,
@@ -30,6 +32,7 @@ public class A2Utils {
             boolean whiteMode
     ) {
         Logger.initialize(name);
+        hasSetup.set(true);
 
         programArguments = new Arguments();
         memoryManager = new MemoryManager(name);
@@ -464,5 +467,9 @@ public class A2Utils {
 
     public static MemoryManager getMemoryManager() {
         return memoryManager;
+    }
+
+    public static boolean hasSetup() {
+        return hasSetup.get();
     }
 }

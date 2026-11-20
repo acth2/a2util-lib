@@ -1,31 +1,20 @@
 import fr.acth2.a2util.A2Utils;
 import fr.acth2.a2util.elements.A2CheckBox;
 import fr.acth2.a2util.elements.A2TextField;
+import fr.acth2.a2util.types.A2Window;
 import fr.acth2.a2util.types.Window;
+import fr.acth2.a2util.types.WindowType;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 
-public class TestWindow {
-    public static void main(String[] args) {
-        A2Utils.setup("test-window", args, true, true);
+@Window(name = "a2utiltiltils UI Test", width = 900, height = 700, type = WindowType.NORMAL)
+public class TestWindow extends A2Window {
 
-        SwingUtilities.invokeLater(new Runnable() {
-            @Override
-            public void run() {
-                buildUi();
-            }
-        });
-    }
-
-    private static void buildUi() {
-        Window frame = new Window("a2utiltiltils UI Test");
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setSize(900, 700);
-        frame.setLocationRelativeTo(null);
-        frame.setLayout(new BorderLayout(8, 8));
-        frame.setResizable(false);
+    public TestWindow() {
+        setLayout(new BorderLayout(8, 8));
+        setResizable(false);
 
         JMenuBar menuBar = new JMenuBar();
         JMenu fileMenu = new JMenu("File");
@@ -44,7 +33,7 @@ public class TestWindow {
         helpMenu.add(new JMenuItem("About"));
         menuBar.add(fileMenu);
         menuBar.add(helpMenu);
-        frame.setJMenuBar(menuBar);
+        setJMenuBar(menuBar);
 
         JPanel top = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 8));
         JLabel label = new JLabel("Test label");
@@ -60,7 +49,7 @@ public class TestWindow {
 
         disabledBox.setEnabled(false);
         button.setToolTipText("Tooltip text");
-        frame.getRootPane().setDefaultButton(defaultButton);
+        getRootPane().setDefaultButton(defaultButton);
         top.add(label);
         top.add(button);
         top.add(defaultButton);
@@ -68,7 +57,7 @@ public class TestWindow {
         top.add(checkBox);
         top.add(checkedBox);
         top.add(disabledBox);
-        frame.add(top, BorderLayout.NORTH);
+        add(top, BorderLayout.NORTH);
 
         JPanel left = new JPanel();
         left.setLayout(new BoxLayout(left, BoxLayout.Y_AXIS));
@@ -77,7 +66,7 @@ public class TestWindow {
         A2TextField textField = new A2TextField("TEST TEXTFIELD", "3");
         JPasswordField passwordField = new JPasswordField("password", 15);
         JFormattedTextField formatted = new JFormattedTextField(42);
-        JComboBox<String> combo = new JComboBox<String>(new String[]{"Option A", "Option B", "Option C"});
+        JComboBox<String> combo = new JComboBox<>(new String[]{"Option A", "Option B", "Option C"});
         JSpinner spinner = new JSpinner(new SpinnerNumberModel(5, 0, 100, 1));
         JSlider slider = new JSlider(0, 100, 40);
         JProgressBar progress = new JProgressBar(0, 100);
@@ -128,12 +117,12 @@ public class TestWindow {
         JPanel innerBox = new JPanel(new BorderLayout());
         innerBox.add(inner, BorderLayout.CENTER);
         nested.add(innerBox);
-        nested.add(new JComboBox<String>(new String[]{"Nested A", "Nested B"}));
+        nested.add(new JComboBox<>(new String[]{"Nested A", "Nested B"}));
         left.add(Box.createVerticalStrut(10));
         left.add(nested);
 
         JTextArea textArea = new JTextArea("Select this text to test the selection color.\nSecond line.\nThird line.", 6, 30);
-        JList<String> list = new JList<String>(new String[]{"Item 1", "Item 2", "Item 3", "Item 4", "Item 5"});
+        JList<String> list = new JList<>(new String[]{"Item 1", "Item 2", "Item 3", "Item 4", "Item 5"});
         list.setSelectedIndex(1);
 
         DefaultTableModel model = new DefaultTableModel(new Object[]{"ID", "Name", "Active"}, 0) {
@@ -157,12 +146,12 @@ public class TestWindow {
 
         JSplitPane split = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, new JScrollPane(left), tabs);
         split.setDividerLocation(380);
-        frame.add(split, BorderLayout.CENTER);
+        add(split, BorderLayout.CENTER);
 
         JPanel bottom = new JPanel(new FlowLayout(FlowLayout.RIGHT));
         JLabel status = new JLabel("Ready");
         JButton dialogButton = new JButton("Show dialog");
-        dialogButton.addActionListener(e -> JOptionPane.showMessageDialog(frame, "Test dialog"));
+        dialogButton.addActionListener(e -> JOptionPane.showMessageDialog(this, "Test dialog"));
         JButton printButton = new JButton("Print values");
         printButton.addActionListener(e -> status.setText(
                 "text=" + textField.getText()
@@ -172,8 +161,11 @@ public class TestWindow {
         bottom.add(status);
         bottom.add(printButton);
         bottom.add(dialogButton);
-        frame.add(bottom, BorderLayout.SOUTH);
+        add(bottom, BorderLayout.SOUTH);
+    }
 
-        frame.setVisible(true);
+    public static void main(String[] args) {
+        A2Utils.setup("test-window", args, true, true);
+        SwingUtilities.invokeLater(() -> new TestWindow().showWindow());
     }
 }
