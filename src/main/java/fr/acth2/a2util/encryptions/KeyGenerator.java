@@ -13,21 +13,25 @@ public class KeyGenerator {
     private PrivateKey privateKey;
 
 
-    public KeyGenerator() {
+    public KeyGenerator(int size) {
         String publicKey = A2Utils.getMemoryManager().getStr("publicKey");
         String privateKey = A2Utils.getMemoryManager().getStr("privateKey");
 
         if (publicKey.isEmpty() || privateKey.isEmpty()) {
-            generate();
+            generate(size);
         } else {
             load(publicKey, privateKey);
         }
     }
 
-    private void generate() {
+    public KeyGenerator() {
+        this(2048);
+    }
+
+    private void generate(int size) {
         try {
             KeyPairGenerator generator = KeyPairGenerator.getInstance("RSA");
-            generator.initialize(2048);
+            generator.initialize(size);
             KeyPair pair = generator.generateKeyPair();
             Logger.debugLog("Generated new private and public 2048 bits sized RSA keys");
 
@@ -72,7 +76,6 @@ public class KeyGenerator {
             Logger.debugLog("Loaded existing RSA keys");
         } catch (GeneralSecurityException | IllegalArgumentException e) {
             Logger.debugLog("Failed to load RSA keys: " + e.getMessage());
-            generate();
         }
     }
 
