@@ -19,6 +19,11 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.concurrent.atomic.AtomicBoolean;
 
+import javax.swing.plaf.BorderUIResource;
+import javax.swing.plaf.FontUIResource;
+import javax.swing.plaf.InsetsUIResource;
+import javax.swing.plaf.basic.BasicBorders;
+
 public class A2Utils {
 
     private static Arguments programArguments;
@@ -59,7 +64,95 @@ public class A2Utils {
         }
 
         configureCheckbox(whiteMode);
+        configureTextComponents(whiteMode);
+        configureScrollPanes(whiteMode);
         installTableCheckBoxes();
+        installTextAreaDefaults();
+
+        configureCheckbox(whiteMode);
+        installTableCheckBoxes();
+    }
+
+    private static void configureScrollPanes(boolean whiteMode) {
+        ColorUIResource background = whiteMode ? color(255, 255, 255) : color(35, 35, 35);
+        ColorUIResource thumb = whiteMode ? color(205, 205, 205) : color(75, 75, 75);
+        ColorUIResource thumbHover = whiteMode ? color(175, 175, 175) : color(105, 105, 105);
+        ColorUIResource thumbPressed = whiteMode ? color(145, 145, 145) : color(135, 135, 135);
+
+        UIManager.put(
+                "ScrollPane.border",
+                new BorderUIResource(BorderFactory.createEmptyBorder())
+        );
+        UIManager.put("ScrollPane.background", background);
+        UIManager.put("Viewport.background", background);
+
+        UIManager.put("ScrollBar.track", background);
+        UIManager.put("ScrollBar.thumb", thumb);
+        UIManager.put("ScrollBar.hoverThumbColor", thumbHover);
+        UIManager.put("ScrollBar.pressedThumbColor", thumbPressed);
+        UIManager.put("ScrollBar.width", 10);
+        UIManager.put("ScrollBar.thumbArc", 0);
+        UIManager.put("ScrollBar.trackArc", 0);
+        UIManager.put("ScrollBar.thumbInsets", new InsetsUIResource(2, 2, 2, 2));
+        UIManager.put("ScrollBar.showButtons", false);
+    }
+
+    private static void configureTextComponents(boolean whiteMode) {
+        ColorUIResource background = whiteMode ? color(255, 255, 255) : color(35, 35, 35);
+        ColorUIResource foreground = whiteMode ? color(0, 0, 0) : color(255, 255, 255);
+        ColorUIResource caret = whiteMode ? color(0, 0, 0) : color(255, 255, 255);
+        ColorUIResource inactiveBackground = whiteMode ? color(245, 245, 245) : color(45, 45, 45);
+        ColorUIResource disabledBackground = whiteMode ? color(240, 240, 240) : color(55, 55, 55);
+        ColorUIResource inactiveForeground = whiteMode ? color(140, 140, 140) : color(150, 150, 150);
+        ColorUIResource selectionBackground = whiteMode ? color(196, 192, 192) : color(0, 0, 0);
+        ColorUIResource selectionForeground = whiteMode ? color(100, 100, 100) : color(255, 255, 255);
+
+        FontUIResource monoFont = new FontUIResource("Monospaced", Font.PLAIN, 13);
+        BorderUIResource borderlessMargin = new BorderUIResource(new BasicBorders.MarginBorder());
+
+        String[] prefixes = {
+                "TextArea.",
+                "TextField.",
+                "PasswordField.",
+                "FormattedTextField."
+        };
+
+        for (String prefix : prefixes) {
+            UIManager.put(prefix + "background", background);
+            UIManager.put(prefix + "foreground", foreground);
+            UIManager.put(prefix + "caretForeground", caret);
+            UIManager.put(prefix + "inactiveBackground", inactiveBackground);
+            UIManager.put(prefix + "disabledBackground", disabledBackground);
+            UIManager.put(prefix + "inactiveForeground", inactiveForeground);
+            UIManager.put(prefix + "selectionBackground", selectionBackground);
+            UIManager.put(prefix + "selectionForeground", selectionForeground);
+            UIManager.put(prefix + "font", monoFont);
+            UIManager.put(prefix + "border", borderlessMargin);
+            UIManager.put(
+                    prefix + "margin",
+                    prefix.equals("TextArea.")
+                            ? new InsetsUIResource(15, 15, 15, 15)
+                            : new InsetsUIResource(8, 12, 8, 12)
+            );
+        }
+    }
+
+    private static void installTextAreaDefaults() {
+        Toolkit.getDefaultToolkit().addAWTEventListener(event -> {
+            if (!(event.getSource() instanceof JTextArea)) {
+                return;
+            }
+
+            JTextArea area = (JTextArea) event.getSource();
+
+            if (area.getClientProperty("a2.textAreaConfigured") != null) {
+                return;
+            }
+
+            area.putClientProperty("a2.textAreaConfigured", Boolean.TRUE);
+            area.setLineWrap(true);
+            area.setWrapStyleWord(true);
+        }, AWTEvent.HIERARCHY_EVENT_MASK);
     }
 
     private static void configureCheckbox(boolean whiteMode) {
