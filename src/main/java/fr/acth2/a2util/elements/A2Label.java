@@ -34,4 +34,9 @@ public class A2Label extends JLabel {
         Font current = getFont();
         setFont(new Font(fontName, current.getStyle(), current.getSize()));
     }
+
+    public void setTextSize(int size) {
+        Font current = getFont();
+        setFont(new Font(current.getName(), current.getStyle(), size));
+    }
 }
