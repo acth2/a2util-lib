@@ -40,7 +40,7 @@ public class Logger {
     }
 
     public static void debugLog(String log) {
-        if(A2Utils.getProgramArguments().isDebug()) {
+        if(A2Utils.getProgramArguments().hasArg("debug")) {
             if (hasInitialized) {
                 handleLog("[DEBUG] " + log, false);
             } else {

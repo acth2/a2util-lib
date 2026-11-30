@@ -17,6 +17,7 @@ import java.awt.*;
 import java.io.ByteArrayOutputStream;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Random;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import javax.swing.plaf.BorderUIResource;
@@ -39,10 +40,14 @@ public class A2Utils {
         Logger.initialize(name);
         hasSetup.set(true);
 
-        programArguments = new Arguments();
         memoryManager = new MemoryManager(name);
 
-        initArgs(args);
+        ArrayList<String> registrar = new ArrayList<>();
+        for (String arg : args) {
+            registrar.add(arg.replace("-", ""));
+        }
+
+        programArguments = new Arguments(registrar);
 
         if (!loadLaF) {
             return;
@@ -464,22 +469,6 @@ public class A2Utils {
         }, AWTEvent.HIERARCHY_EVENT_MASK);
     }
 
-    private static void initArgs(String[] args) {
-        for (String arg : args) {
-            if ("--help".equalsIgnoreCase(arg)) {
-                Logger.log("Available arguments:");
-                Logger.log("  --debug    Enable debug mode");
-                Logger.log("  --help     Show this help menu");
-                System.exit(0);
-            }
-
-            if ("--debug".equalsIgnoreCase(arg)) {
-                Logger.log("--debug argument found");
-                programArguments.setDebug(true);
-            }
-        }
-    }
-
     public static String pickFile() {
         JFileChooser chooser = new JFileChooser() {
             @Override
@@ -552,6 +541,18 @@ public class A2Utils {
                 Toolkit.getDefaultToolkit().beep();
             }
         }).start();
+    }
+
+    public static String getRandomString(int length) {
+        String SALTCHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
+        StringBuilder salt = new StringBuilder();
+        Random rnd = new Random();
+        while (salt.length() < length) {
+            int index = (int) (rnd.nextFloat() * SALTCHARS.length());
+            salt.append(SALTCHARS.charAt(index));
+        }
+        String saltStr = salt.toString();
+        return saltStr;
     }
 
     public static Arguments getProgramArguments() {

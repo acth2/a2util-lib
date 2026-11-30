@@ -1,17 +1,15 @@
 package fr.acth2.a2util.arguments;
 
+import java.util.ArrayList;
+
 public class Arguments {
-    private boolean debug;
+    private ArrayList<String> arguments = new ArrayList<>();
 
-    public Arguments() {
-        this.debug = false;
+    public Arguments(ArrayList<String> registrar) {
+        for (String register : registrar) arguments.add(register);
     }
 
-    public void setDebug(boolean debug) {
-        this.debug = debug;
-    }
-
-    public boolean isDebug() {
-        return debug;
+    public boolean hasArg(String arg) {
+        return arguments.contains(arg);
     }
 }
