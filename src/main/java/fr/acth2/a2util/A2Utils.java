@@ -7,6 +7,7 @@ import com.formdev.flatlaf.FlatLaf;
 import fr.acth2.a2util.arguments.Arguments;
 import fr.acth2.a2util.logging.Logger;
 import fr.acth2.a2util.memory.MemoryManager;
+import fr.acth2.a2util.sounds.GlobalSoundPlayer;
 
 import javax.sound.sampled.AudioFormat;
 import javax.sound.sampled.AudioSystem;
@@ -30,6 +31,12 @@ public class A2Utils {
     private static Arguments programArguments;
     private static MemoryManager memoryManager;
     private static AtomicBoolean hasSetup = new AtomicBoolean(false);
+    private static GlobalSoundPlayer globalSoundPlayer;
+
+    public static void setup(String name,
+                             String[] args) {
+        setup(name, args, false, true);
+    }
 
     public static void setup(
             String name,
@@ -41,6 +48,7 @@ public class A2Utils {
         hasSetup.set(true);
 
         memoryManager = new MemoryManager(name);
+        globalSoundPlayer = new GlobalSoundPlayer();
 
         ArrayList<String> registrar = new ArrayList<>();
         for (String arg : args) {
@@ -494,65 +502,29 @@ public class A2Utils {
                 : null;
     }
 
-    public static void playNotification() {
-        new Thread(() -> {
-            try {
-                float rate = 44100f;
-                int[] freqs = {660, 880};
+    public static String getRandomString(int length, boolean lowerCase) {
+        String saltChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
+        if (lowerCase) saltChars = saltChars.toLowerCase();
 
-                ByteArrayOutputStream buf =
-                        new ByteArrayOutputStream();
-
-                for (int f : freqs) {
-                    int samples = (int) (rate * 0.18);
-
-                    for (int i = 0; i < samples; i++) {
-                        double env = Math.min(
-                                1.0,
-                                Math.min(i, samples - i) / (rate * 0.01)
-                        );
-
-                        short v = (short) (
-                                Math.sin(2 * Math.PI * f * i / rate)
-                                        * 12000
-                                        * env
-                        );
-
-                        buf.write(v & 0xff);
-                        buf.write((v >> 8) & 0xff);
-                    }
-                }
-
-                byte[] data = buf.toByteArray();
-
-                AudioFormat format =
-                        new AudioFormat(rate, 16, 1, true, false);
-
-                SourceDataLine line =
-                        AudioSystem.getSourceDataLine(format);
-
-                line.open(format);
-                line.start();
-                line.write(data, 0, data.length);
-                line.drain();
-                line.close();
-
-            } catch (Exception e) {
-                Toolkit.getDefaultToolkit().beep();
-            }
-        }).start();
-    }
-
-    public static String getRandomString(int length) {
-        String SALTCHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890";
         StringBuilder salt = new StringBuilder();
         Random rnd = new Random();
         while (salt.length() < length) {
-            int index = (int) (rnd.nextFloat() * SALTCHARS.length());
-            salt.append(SALTCHARS.charAt(index));
+            int index = (int) (rnd.nextFloat() * saltChars.length());
+            salt.append(saltChars.charAt(index));
         }
         String saltStr = salt.toString();
         return saltStr;
+    }
+
+    public static void stopProgram(int exitCode) {
+        Logger.log("Exiting program with code " + exitCode + ".");
+        globalSoundPlayer.close();
+
+        System.exit(exitCode);
+    }
+
+    public static GlobalSoundPlayer getGlobalSoundPlayer() {
+        return globalSoundPlayer;
     }
 
     public static Arguments getProgramArguments() {
