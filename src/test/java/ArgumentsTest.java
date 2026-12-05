@@ -5,7 +5,7 @@ import javax.swing.*;
 
 public class ArgumentsTest {
     public static void main(String[] args) {
-        A2Utils.setup("test", args, false, false);
+        A2Utils.setup("test", args);
         if (A2Utils.getProgramArguments().hasArg("test0")) {
             System.out.println("test0");
         }
