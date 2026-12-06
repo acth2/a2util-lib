@@ -9,22 +9,22 @@ public class SoundsTest {
         Sound sound;
         while(true) {
             sound = Sound.METAL_INFORMATION;
-            Logger.log("sending sound");
+            Logger.log("sending sound " + sound.getName());
             A2Utils.getGlobalSoundPlayer().play(sound);
             Thread.sleep(1000);
 
             sound = Sound.METAL_WARNING;
-            Logger.log("sending sound");
+            Logger.log("sending sound " + sound.getName());
             A2Utils.getGlobalSoundPlayer().play(sound);
             Thread.sleep(1000);
 
             sound = Sound.GENERIC0_ERROR;
-            Logger.log("sending sound");
+            Logger.log("sending sound " + sound.getName());
             A2Utils.getGlobalSoundPlayer().play(sound);
             Thread.sleep(1000);
 
             sound = Sound.GENERIC1_ERROR;
-            Logger.log("sending sound");
+            Logger.log("sending sound " + sound.getName());
             A2Utils.getGlobalSoundPlayer().play(sound);
             Thread.sleep(1000);
         }

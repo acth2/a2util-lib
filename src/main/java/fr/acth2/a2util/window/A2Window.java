@@ -1,4 +1,4 @@
-package fr.acth2.a2util.types;
+package fr.acth2.a2util.window;
 
 import fr.acth2.a2util.A2Utils;
 

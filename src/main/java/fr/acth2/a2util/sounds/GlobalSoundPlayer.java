@@ -1,5 +1,7 @@
 package fr.acth2.a2util.sounds;
 
+import fr.acth2.a2util.logging.Logger;
+
 import javax.sound.sampled.AudioFormat;
 import javax.sound.sampled.AudioInputStream;
 import javax.sound.sampled.AudioSystem;
@@ -42,7 +44,7 @@ public class GlobalSoundPlayer implements AutoCloseable {
             String path = "/notifications/" + sound.getName() + ".wav";
             try (InputStream raw = GlobalSoundPlayer.class.getResourceAsStream(path)) {
                 if (raw == null) {
-                    System.err.println("Sound not found: " + path);
+                    Logger.err("Sound not found: " + path);
                     continue;
                 }
                 try (AudioInputStream src = AudioSystem.getAudioInputStream(new BufferedInputStream(raw))) {
@@ -61,7 +63,7 @@ public class GlobalSoundPlayer implements AutoCloseable {
                     }
                 }
             } catch (Exception e) {
-                System.err.println("Failed to load " + path);
+                Logger.err("Failed to load " + path);
                 e.printStackTrace();
             }
         }

@@ -12,7 +12,6 @@ public class KeyGenerator {
     private PublicKey publicKey;
     private PrivateKey privateKey;
 
-
     public KeyGenerator(int size) {
         String publicKey = A2Utils.getMemoryManager().getStr("publicKey");
         String privateKey = A2Utils.getMemoryManager().getStr("privateKey");

@@ -1,4 +1,4 @@
-package fr.acth2.a2util.types;
+package fr.acth2.a2util.window;
 
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;

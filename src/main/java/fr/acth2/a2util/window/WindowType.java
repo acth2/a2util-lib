@@ -1,4 +1,4 @@
-package fr.acth2.a2util.types;
+package fr.acth2.a2util.window;
 
 import javax.swing.WindowConstants;
 

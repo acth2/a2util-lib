@@ -1,9 +1,9 @@
 import fr.acth2.a2util.A2Utils;
 import fr.acth2.a2util.elements.A2CheckBox;
 import fr.acth2.a2util.elements.A2TextField;
-import fr.acth2.a2util.types.A2Window;
-import fr.acth2.a2util.types.Window;
-import fr.acth2.a2util.types.WindowType;
+import fr.acth2.a2util.window.A2Window;
+import fr.acth2.a2util.window.Window;
+import fr.acth2.a2util.window.WindowType;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;

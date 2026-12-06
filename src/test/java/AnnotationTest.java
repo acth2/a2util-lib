@@ -1,6 +1,6 @@
 import fr.acth2.a2util.A2Utils;
-import fr.acth2.a2util.types.A2Window;
-import fr.acth2.a2util.types.Window;
+import fr.acth2.a2util.window.A2Window;
+import fr.acth2.a2util.window.Window;
 
 import javax.swing.*;
 import java.awt.*;

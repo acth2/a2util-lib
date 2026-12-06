@@ -9,13 +9,9 @@ import fr.acth2.a2util.logging.Logger;
 import fr.acth2.a2util.memory.MemoryManager;
 import fr.acth2.a2util.sounds.GlobalSoundPlayer;
 
-import javax.sound.sampled.AudioFormat;
-import javax.sound.sampled.AudioSystem;
-import javax.sound.sampled.SourceDataLine;
 import javax.swing.*;
 import javax.swing.plaf.ColorUIResource;
 import java.awt.*;
-import java.io.ByteArrayOutputStream;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Random;
