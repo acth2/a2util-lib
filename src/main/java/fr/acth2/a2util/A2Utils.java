@@ -1,4 +1,3 @@
-
 package fr.acth2.a2util;
 
 import com.formdev.flatlaf.FlatDarkLaf;

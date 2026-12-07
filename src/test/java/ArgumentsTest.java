@@ -1,11 +1,10 @@
 import fr.acth2.a2util.A2Utils;
 import fr.acth2.a2util.logging.Logger;
 
-import javax.swing.*;
-
 public class ArgumentsTest {
     public static void main(String[] args) {
-        A2Utils.setup("test", args);
+        A2Utils.setup("test-arguments", args);
+
         if (A2Utils.getProgramArguments().hasArg("test0")) {
             System.out.println("test0");
         }

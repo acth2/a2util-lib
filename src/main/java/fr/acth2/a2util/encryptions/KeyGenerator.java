@@ -51,8 +51,8 @@ public class KeyGenerator {
         String privateKeyStr = Base64.getEncoder()
                 .encodeToString(privateKey.getEncoded());
 
-        A2Utils.getMemoryManager().setStr("publicKey", publicKeyStr);
-        A2Utils.getMemoryManager().setStr("privateKey", privateKeyStr);
+        A2Utils.getMemoryManager().setStr("publicKey", publicKeyStr, true);
+        A2Utils.getMemoryManager().setStr("privateKey", privateKeyStr, true);
     }
 
     private void load(String publicKeyStr, String privateKeyStr) {

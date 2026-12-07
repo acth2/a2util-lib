@@ -32,7 +32,7 @@ public class GlobalSoundPlayer implements AutoCloseable {
     }
 
     private final Map<Sound, Pcm> sounds = new EnumMap<>(Sound.class);
-    private final Set<Clip> active = Collections.synchronizedSet(new HashSet<Clip>());
+    private final Set<Clip> active = Collections.synchronizedSet(new HashSet<>());
     private final ExecutorService executor = Executors.newSingleThreadExecutor(r -> {
         Thread t = new Thread(r, "GlobalSoundPlayer");
         t.setDaemon(true);

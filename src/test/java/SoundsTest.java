@@ -6,7 +6,8 @@ public class SoundsTest {
     public static void main(String[] args) throws InterruptedException {
         A2Utils.setup("sound-test", args);
 
-        Sound sound;
+        Sound sound = Sound.GENERIC1_ERROR;
+        sound.setVolume(0.5F);
         while(true) {
             sound = Sound.METAL_INFORMATION;
             Logger.log("sending sound " + sound.getName());

@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "io.github.acth2"
-version = "6.7.2"
+version = "6.8.2"
 
 java {
     sourceCompatibility = JavaVersion.VERSION_1_8
@@ -51,8 +51,8 @@ mavenPublishing {
 
         licenses {
             license {
-                name.set("MIT License")
-                url.set("https://opensource.org/licenses/MIT")
+                name.set("Mozilla Public License Version 2.0")
+                url.set("https://www.mozilla.org/en-US/MPL/2.0/")
             }
         }
 

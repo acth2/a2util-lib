@@ -54,6 +54,21 @@ public class MemoryManager {
         flush();
     }
 
+    public void setStr(String key, String value, boolean silent) {
+        prefs.put(key, value);
+        flush();
+    }
+
+    public void setInt(String key, int value, boolean silent) {
+        prefs.putInt(key, value);
+        flush();
+    }
+
+    public void setBool(String key, boolean value, boolean silent) {
+        prefs.putBoolean(key, value);
+        flush();
+    }
+
     public void remove(String key) {
         prefs.remove(key);
         flush();
