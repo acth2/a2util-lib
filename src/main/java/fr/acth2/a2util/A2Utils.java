@@ -7,13 +7,20 @@ import fr.acth2.a2util.arguments.Arguments;
 import fr.acth2.a2util.logging.Logger;
 import fr.acth2.a2util.memory.MemoryManager;
 import fr.acth2.a2util.sounds.GlobalSoundPlayer;
+import fr.acth2.a2util.update.ClientSide;
+import fr.acth2.a2util.update.ServerSide;
+import fr.acth2.a2util.update.UpdateManager;
 
 import javax.swing.*;
 import javax.swing.plaf.ColorUIResource;
 import java.awt.*;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Random;
+import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import javax.swing.plaf.BorderUIResource;
@@ -27,23 +34,27 @@ public class A2Utils {
     private static MemoryManager memoryManager;
     private static AtomicBoolean hasSetup = new AtomicBoolean(false);
     private static GlobalSoundPlayer globalSoundPlayer;
+    private static UpdateManager updateManager = null;
+    private static String staticName;
 
-    public static void setup(String name,
-                             String[] args) {
-        setup(name, args, false, true);
+    public static void setup(String name, String[] args) {
+        setup(name, args, false, true, "", "");
     }
 
-    public static void setup(
-            String name,
-            String[] args,
-            boolean loadLaF,
-            boolean whiteMode
-    ) {
+    public static void setup(String name, String[] args, boolean loadLaF, boolean whiteMode) {
+        setup(name, args, loadLaF, whiteMode, "", "");
+    }
+
+    public static void setup(String name, String[] args, boolean loadLaF, boolean whiteMode, String currentVersion, String updateServerLink) {
+        staticName = name;
         Logger.initialize(name);
         hasSetup.set(true);
 
         memoryManager = new MemoryManager(name);
         globalSoundPlayer = new GlobalSoundPlayer();
+
+        ClientSide clientSide = new ClientSide(currentVersion, name);
+        updateManager = new UpdateManager(clientSide, new ServerSide(clientSide, updateServerLink));
 
         ArrayList<String> registrar = new ArrayList<>();
         for (String arg : args) {
@@ -532,5 +543,39 @@ public class A2Utils {
 
     public static boolean hasSetup() {
         return hasSetup.get();
+    }
+
+    public static String getName() {
+        return staticName;
+    }
+
+    public static String NULL() {
+        return System.getProperty("os.name").toLowerCase().contains("win") ? "NUL" : "/dev/null";
+    }
+
+    public static Path getApplicationJar() {
+        String command = System.getProperty("sun.java.command");
+
+        if (command == null || command.isEmpty()) {
+            throw new IllegalStateException("Cannot locate application jar file.");
+        }
+
+        String main = command.split(" ")[0];
+        Path path = Paths.get(main);
+
+        if (!path.isAbsolute()) {
+            path = Paths.get(System.getProperty("user.dir")).resolve(path);
+        }
+
+        path = path.toAbsolutePath().normalize();
+        if (Files.isRegularFile(path) && path.toString().endsWith(".jar")) {
+            return path;
+        }
+
+        throw new IllegalStateException("Application was not launched using a jar: " + main);
+    }
+
+    public static UpdateManager getUpdateManager() {
+        return updateManager;
     }
 }

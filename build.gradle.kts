@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "io.github.acth2"
-version = "6.8.2"
+version = "7.10.2"
 
 java {
     sourceCompatibility = JavaVersion.VERSION_1_8
@@ -28,6 +28,7 @@ repositories {
 
 dependencies {
     implementation("com.formdev:flatlaf:3.6.2")
+    implementation("com.google.code.gson:gson:2.11.0")
 
     testImplementation(platform("org.junit:junit-bom:5.10.0"))
     testImplementation("org.junit.jupiter:junit-jupiter")
