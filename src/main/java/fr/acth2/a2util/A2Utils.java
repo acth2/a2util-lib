@@ -36,6 +36,8 @@ public class A2Utils {
     private static GlobalSoundPlayer globalSoundPlayer;
     private static UpdateManager updateManager = null;
     private static String staticName;
+    private static ClientSide client;
+    private static ServerSide server;
 
     public static void setup(String name, String[] args) {
         setup(name, args, false, true, "", "");
@@ -53,8 +55,9 @@ public class A2Utils {
         memoryManager = new MemoryManager(name);
         globalSoundPlayer = new GlobalSoundPlayer();
 
-        ClientSide clientSide = new ClientSide(currentVersion, name);
-        updateManager = new UpdateManager(clientSide, new ServerSide(clientSide, updateServerLink));
+        client = new ClientSide(currentVersion, name);
+        server = new ServerSide(client, updateServerLink);
+        updateManager = new UpdateManager(client, server);
 
         ArrayList<String> registrar = new ArrayList<>();
         for (String arg : args) {
@@ -549,7 +552,7 @@ public class A2Utils {
         return staticName;
     }
 
-    public static String NULL() {
+    public static String NULL_DEVICE() {
         return System.getProperty("os.name").toLowerCase().contains("win") ? "NUL" : "/dev/null";
     }
 
@@ -577,5 +580,13 @@ public class A2Utils {
 
     public static UpdateManager getUpdateManager() {
         return updateManager;
+    }
+
+    public static ClientSide getClientSide() {
+        return client;
+    }
+
+    public static ServerSide getServerSide() {
+        return server;
     }
 }

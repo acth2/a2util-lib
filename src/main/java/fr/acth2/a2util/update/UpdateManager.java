@@ -23,7 +23,7 @@ public class UpdateManager {
 
     private boolean autoUpdate = A2Utils.getMemoryManager().getBool("autoUpdate", false);
     private boolean askUpdate = A2Utils.getMemoryManager().getBool("askUpdate", true);
-    private String popupDelay = A2Utils.getMemoryManager().getStr("updatePopupDelay", "5");
+    private int popupDelay = A2Utils.getMemoryManager().getInt("updatePopupDelay", 5);
 
     public UpdateManager(ClientSide clientSide, ServerSide serverSide) {
         if (clientSide == null || serverSide == null) Logger.debugLog("Built-in a2util updating service is not implemented.");
@@ -50,7 +50,7 @@ public class UpdateManager {
             }
 
             scheduler.shutdown();
-        }, Integer.valueOf(popupDelay), TimeUnit.SECONDS);
+        }, popupDelay, TimeUnit.SECONDS);
     }
 
     public void updateApplication(ClientSide client, ServerSide server, String version) throws Exception {
@@ -76,9 +76,9 @@ public class UpdateManager {
                 latestJar.toString())
 
                 .directory(directory.toFile())
-                .redirectOutput(new File(A2Utils.NULL()))
-                .redirectError(new File(A2Utils.NULL()))
-                .redirectInput(new File(A2Utils.NULL()))
+                .redirectOutput(new File(A2Utils.NULL_DEVICE()))
+                .redirectError(new File(A2Utils.NULL_DEVICE()))
+                .redirectInput(new File(A2Utils.NULL_DEVICE()))
                 .start();
 
         System.exit(0);
@@ -102,12 +102,13 @@ public class UpdateManager {
         return this.askUpdate;
     }
 
-    public String getPopupDelay() {
+    public int getPopupDelay() {
         return popupDelay;
     }
 
-    public void setPopupDelay(String popupDelay) {
+    public void setPopupDelay(int popupDelay) {
         this.popupDelay = popupDelay;
+        A2Utils.getMemoryManager().setInt("updatePopupDelay", popupDelay);
     }
 
     public boolean isClientOutdated() throws IOException {
