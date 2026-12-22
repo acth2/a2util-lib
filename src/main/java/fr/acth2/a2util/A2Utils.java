@@ -35,7 +35,7 @@ public class A2Utils {
     private static ServerSide server;
 
     public static void setup(String name, String[] args) {
-        setup(name, args, Theme.WHITE, "", "");
+        setup(name, args, null, "", "");
     }
 
     public static void setup(String name, String[] args, Theme theme) {

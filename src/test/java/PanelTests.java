@@ -1,4 +1,5 @@
 import fr.acth2.a2util.A2Utils;
+import fr.acth2.a2util.themes.Theme;
 import fr.acth2.a2util.window.A2Window;
 import fr.acth2.a2util.window.Window;
 import fr.acth2.a2util.window.WindowType;
@@ -25,7 +26,7 @@ public class PanelTests extends A2Window {
     }
 
     public static void main(String[] args) {
-        A2Utils.setup("panel-test", args);
+        A2Utils.setup("panel-test", args, Theme.DARK);
         SwingUtilities.invokeLater(() -> new PanelTests().showWindow());
     }
 }
