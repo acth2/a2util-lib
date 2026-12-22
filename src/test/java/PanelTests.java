@@ -25,7 +25,7 @@ public class PanelTests extends A2Window {
     }
 
     public static void main(String[] args) {
-        A2Utils.setup("panel-test", args, true, true);
+        A2Utils.setup("panel-test", args);
         SwingUtilities.invokeLater(() -> new PanelTests().showWindow());
     }
 }

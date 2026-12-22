@@ -1,4 +1,5 @@
 import fr.acth2.a2util.A2Utils;
+import fr.acth2.a2util.themes.Theme;
 import fr.acth2.a2util.window.A2Window;
 import fr.acth2.a2util.window.Window;
 import fr.acth2.a2util.window.WindowType;
@@ -16,7 +17,7 @@ public class AnnotationTest extends A2Window {
     }
 
     public static void main(String[] args) {
-        A2Utils.setup("test", args, true, false);
+        A2Utils.setup("test", args, Theme.DARK);
 
         AnnotationTest test = new AnnotationTest();
         test.showWindow();

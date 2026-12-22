@@ -2,7 +2,6 @@ package fr.acth2.a2util.update;
 
 import fr.acth2.a2util.A2Utils;
 import fr.acth2.a2util.logging.Logger;
-import fr.acth2.a2util.memory.MemoryManager;
 
 import javax.swing.*;
 import java.io.File;
@@ -12,7 +11,6 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
-import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;

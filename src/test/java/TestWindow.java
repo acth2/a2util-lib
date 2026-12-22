@@ -1,6 +1,7 @@
 import fr.acth2.a2util.A2Utils;
 import fr.acth2.a2util.elements.A2CheckBox;
 import fr.acth2.a2util.elements.A2TextField;
+import fr.acth2.a2util.themes.Theme;
 import fr.acth2.a2util.window.A2Window;
 import fr.acth2.a2util.window.Window;
 import fr.acth2.a2util.window.WindowType;
@@ -165,7 +166,7 @@ public class TestWindow extends A2Window {
     }
 
     public static void main(String[] args) {
-        A2Utils.setup("test-window", args, true, true);
+        A2Utils.setup("test-window", args, Theme.WHITE);
         SwingUtilities.invokeLater(() -> new TestWindow().showWindow());
     }
 }
