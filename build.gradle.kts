@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "io.github.acth2"
-version = "8.12.2"
+version = "8.13.2"
 
 java {
     sourceCompatibility = JavaVersion.VERSION_1_8

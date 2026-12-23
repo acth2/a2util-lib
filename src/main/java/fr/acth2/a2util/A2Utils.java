@@ -207,12 +207,4 @@ public class A2Utils {
     public static UpdateManager getUpdateManager() {
         return updateManager;
     }
-
-    public static ClientSide getClientSide() {
-        return client;
-    }
-
-    public static ServerSide getServerSide() {
-        return server;
-    }
 }

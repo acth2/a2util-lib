@@ -57,6 +57,10 @@ public class ServerSide {
         return this.fetchServerData().getAsJsonObject(client.getName()).get("total").getAsInt();
     }
 
+    public String getServerInformation() throws IOException {
+        return this.fetchServerData().get("_comment").getAsString();
+    }
+
     public String getLatestVersion() throws IOException {
         return this.fetchServerData().getAsJsonObject(client.getName()).get("latest").getAsString();
     }

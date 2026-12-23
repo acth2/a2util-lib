@@ -112,4 +112,12 @@ public class UpdateManager {
     public boolean isClientOutdated() throws IOException {
         return !clientSide.getVersion().equals(serverSide.getLatestVersion());
     }
+
+    public ClientSide getClientSide() {
+        return clientSide;
+    }
+
+    public ServerSide getServerSide() {
+        return serverSide;
+    }
 }
